@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'pages/dashboard_pages.dart';
+import 'pages/history_page.dart';
 
 void main() {
   runApp(const MyApp());
 }
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -12,14 +12,17 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'CampusWallet',
+      title: 'PinkPay',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF007AFF)),
-        useMaterial3: true,
-        fontFamily: 'SF Pro Display',
-      ),
-      home: const DashboardPage(), // 👈 ini halaman pertama yang ditampilkan
+
+      // halaman pertama yang ditampilkan
+      initialRoute: '/dashboard',
+
+      routes: {
+        '/dashboard': (context) => const DashboardPage(),
+        '/history': (context) => const HistoryPage(),
+        //'/add_transaction': (context) => const AddTransactionPage(),
+      },
     );
   }
 }

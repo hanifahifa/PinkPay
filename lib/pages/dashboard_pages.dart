@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'add_transaction_page.dart';
-import 'history_page.dart';
+import 'package:google_fonts/google_fonts.dart';
+import '../widgets/transaction_section.dart';
+import '../widgets/bottom_nav_bar.dart';
+import '../widgets/add_transaction_sheet.dart';
 
 class DashboardPage extends StatelessWidget {
   const DashboardPage({super.key});
@@ -8,323 +10,352 @@ class DashboardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: const Color(0xFFFFF9FB),
       body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildHeader(),
-              const SizedBox(height: 32),
-              _buildSaldoCard(),
-              const SizedBox(height: 32),
-              _buildTargetTabungan(),
-              const SizedBox(height: 32),
-              const Text(
-                'You might need',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black87,
-                ),
-              ),
-              const SizedBox(height: 16),
-              Row(
-                children: [
-                  Expanded(
-                    child: _ProductCard(
-                      imagePath: 'assets/tambahtransaksi.jpg',
-                      title: 'Add Transaction',
-                      backgroundColor: const Color(0xFFFFC0CB),
-                      buttonIcon: Icons.add_rounded,
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const AddTransactionPage(),
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: _ProductCard(
-                      imagePath: 'assets/history.jpg',
-                      title: 'History',
-                      backgroundColor: const Color(0xFFFFDAB9),
-                      buttonIcon: Icons.history_rounded,
-                      onTap: () => Navigator.push(
-                        context,
-                        MaterialPageRoute(builder: (_) => const HistoryPage()),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  // ============= WIDGET TERPISAH UNTUK BAGIAN BERULANG =============
-  Widget _buildHeader() => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      const Text(
-        'Dompetku',
-        style: TextStyle(
-          fontSize: 32,
-          fontWeight: FontWeight.w700,
-          color: Colors.black,
-        ),
-      ),
-      Container(
-        width: 48,
-        height: 48,
-        decoration: BoxDecoration(
-          color: const Color(0xFFF5F5F5),
-          borderRadius: BorderRadius.circular(24),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.1), // warna bayangan
-              blurRadius: 8, // seberapa lembut bayangannya
-              offset: Offset(0, 4), // arah bayangannya (x, y)
-            ),
-          ],
-        ),
-        child: const Icon(
-          Icons.notifications_none_rounded,
-          color: Colors.black87,
-        ),
-      ),
-    ],
-  );
-
-  Widget _buildSaldoCard() => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(28),
-    decoration: BoxDecoration(
-      color: const Color(0xFFFF69B4),
-      borderRadius: BorderRadius.circular(24),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.1), // warna bayangan
-          blurRadius: 8, // seberapa lembut bayangannya
-          offset: Offset(0, 9), // arah bayangannya (x, y)
-        ),
-      ],
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Total Saldo',
-          style: TextStyle(
-            fontSize: 14,
-            color: Colors.white.withOpacity(0.9),
-            fontWeight: FontWeight.w500,
-          ),
-        ),
-        const SizedBox(height: 8),
-        const Text(
-          'Rp 1.200.000',
-          style: TextStyle(
-            fontSize: 38,
-            color: Colors.white,
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            Expanded(
-              child: _saldoInfo(Icons.arrow_downward, 'Masuk', 'Rp 2.5jt'),
-            ),
-            Expanded(
-              child: _saldoInfo(Icons.arrow_upward, 'Keluar', 'Rp 1.3jt'),
-            ),
-          ],
-        ),
-      ],
-    ),
-  );
-
-  Widget _saldoInfo(IconData icon, String label, String value) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Row(
-        children: [
-          _iconBox(icon),
-          const SizedBox(width: 6),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.white.withOpacity(0.85),
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 6),
-      Text(
-        value,
-        style: const TextStyle(
-          fontSize: 16,
-          color: Colors.white,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
-    ],
-  );
-
-  Widget _iconBox(IconData icon) => Container(
-    padding: const EdgeInsets.all(4),
-    decoration: BoxDecoration(
-      color: Colors.white.withOpacity(0.25),
-      borderRadius: BorderRadius.circular(6),
-    ),
-    child: Icon(icon, color: Colors.white, size: 14),
-  );
-
-  Widget _buildTargetTabungan() => Container(
-    width: double.infinity,
-    padding: const EdgeInsets.all(20),
-    decoration: BoxDecoration(
-      color: const Color(0xFFF8F8F8),
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        _rowText('Target Tabungan', '60%'),
-        const SizedBox(height: 12),
-        ClipRRect(
-          borderRadius: BorderRadius.circular(8),
-          child: const LinearProgressIndicator(
-            value: 0.6,
-            minHeight: 6,
-            backgroundColor: Colors.white,
-            valueColor: AlwaysStoppedAnimation<Color>(Color(0xFFFF69B4)),
-          ),
-        ),
-        const SizedBox(height: 10),
-        _rowText('Rp 3jt', 'Target: Rp 5jt', small: true),
-      ],
-    ),
-  );
-
-  Widget _rowText(String left, String right, {bool small = false}) => Row(
-    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-    children: [
-      Text(
-        left,
-        style: TextStyle(
-          fontSize: small ? 13 : 16,
-          color: Colors.black54,
-          fontWeight: small ? FontWeight.w500 : FontWeight.w700,
-        ),
-      ),
-      Text(
-        right,
-        style: TextStyle(
-          fontSize: small ? 13 : 16,
-          color: small ? Colors.black54 : const Color(0xFFFF69B4),
-          fontWeight: small ? FontWeight.w500 : FontWeight.w700,
-        ),
-      ),
-    ],
-  );
-}
-
-// ===================== PRODUCT CARD (tetap sama) =====================
-class _ProductCard extends StatelessWidget {
-  final String imagePath;
-  final String title;
-  final Color backgroundColor;
-  final VoidCallback onTap;
-  final IconData buttonIcon;
-
-  const _ProductCard({
-    required this.imagePath,
-    required this.title,
-    required this.backgroundColor,
-    required this.onTap,
-    required this.buttonIcon,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: onTap,
-      child: Container(
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.05),
-              blurRadius: 8,
-              offset: const Offset(0, 2),
-            ),
-          ],
-        ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // 🩷 Bagian atas: header + saldo + tombol
             Container(
-              height: 120,
-              decoration: BoxDecoration(
-                color: backgroundColor,
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(16),
-                ),
-              ),
-              child: ClipRRect(
-                borderRadius: const BorderRadius.vertical(
-                  top: Radius.circular(16),
-                ),
-                child: Image.asset(
-                  imagePath,
-                  fit: BoxFit.cover,
-                  errorBuilder: (_, __, ___) => const Center(
-                    child: Icon(
-                      Icons.image_outlined,
-                      size: 48,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(12),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              color: const Color(0xFFFFF9FB),
+              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.black87,
+                  // Header
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const Text(
+                        'PinkPay',
+                        style: TextStyle(
+                          fontSize: 26,
+                          fontWeight: FontWeight.w700,
+                          color: Color(0xFFE75480),
+                        ),
+                      ),
+                      IconButton(
+                        onPressed: () {},
+                        icon: const Icon(
+                          Icons.more_horiz,
+                          color: Color(0xFFC4C4C4),
+                          size: 28,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 20),
+
+                  // Kartu saldo
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(25),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF48FB1),
+                      borderRadius: BorderRadius.circular(30),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.3),
+                          blurRadius: 12,
+                          offset: const Offset(0, 6),
+                        ),
+                      ],
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const Icon(
+                              Icons.person_outline,
+                              color: Colors.white,
+                              size: 28,
+                            ),
+                            const SizedBox(width: 8),
+                            Text(
+                              'Amanda Manopo',
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontSize: 18,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 36),
+                        Text(
+                          'Available Balance',
+                          style: GoogleFonts.poppins(
+                            color: const Color(0xFFFCE8EE),
+                            fontSize: 14,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Rp. 1.200.000,00',
+                              style: GoogleFonts.poppins(
+                                color: Colors.white,
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const Icon(
+                              Icons.remove_red_eye_outlined,
+                              color: Colors.white,
+                              size: 26,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                   ),
-                  Container(
-                    width: 32,
-                    height: 32,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFFF69B4),
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                    child: Icon(buttonIcon, color: Colors.white, size: 20),
+                  const SizedBox(height: 20),
+
+                  // Tombol Income & Expense
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      // Expense
+                      InkWell(
+                        borderRadius: BorderRadius.circular(50),
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (context) =>
+                                const AddTransactionSheet(type: 'expense'),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            const CircleAvatar(
+                              radius: 30,
+                              backgroundColor: Color(0xFFFF5E8A),
+                              child: Icon(
+                                Icons.arrow_downward,
+                                color: Colors.white,
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              "Expense",
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w500,
+                                color: Color.fromARGB(255, 131, 47, 69),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+
+                      // Income
+                      InkWell(
+                        borderRadius: BorderRadius.circular(50),
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            isScrollControlled: true,
+                            backgroundColor: Colors.transparent,
+                            builder: (context) =>
+                                const AddTransactionSheet(type: 'income'),
+                          );
+                        },
+                        child: Column(
+                          children: [
+                            const CircleAvatar(
+                              radius: 30,
+                              backgroundColor: Color(0xFFFF89C1),
+                              child: Icon(Icons.add, color: Colors.white),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              "Income",
+                              style: GoogleFonts.poppins(
+                                fontWeight: FontWeight.w500,
+                                color: Color.fromARGB(255, 131, 47, 69),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      Column(
+                        children: [
+                          const CircleAvatar(
+                            radius: 30,
+                            backgroundColor: Color.fromARGB(255, 223, 102, 154),
+                            child: Icon(Icons.done, color: Colors.white),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            "Goals",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w500,
+                              color: Color.fromARGB(255, 131, 47, 69),
+                            ),
+                          ),
+                        ],
+                      ),
+                      // Analytic
+                      Column(
+                        children: [
+                          const CircleAvatar(
+                            radius: 30,
+                            backgroundColor: Color(0xFFB08E8D),
+                            child: Icon(Icons.lock, color: Colors.white),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            "Analytic",
+                            style: GoogleFonts.poppins(
+                              fontWeight: FontWeight.w500,
+                              color: Color.fromARGB(255, 131, 47, 69),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
                   ),
                 ],
               ),
             ),
+
+            // 🩷 Bagian bawah bisa discroll
+            Expanded(
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20,
+                  vertical: 16,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Goals',
+                      style: const TextStyle(
+                        fontSize: 20,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFFE75480),
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFFCE4EC),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Savings',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: Color.fromARGB(255, 131, 47, 69),
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                Center(
+                                  child: SizedBox(
+                                    width: 60,
+                                    height: 60,
+                                    child: CircularProgressIndicator(
+                                      value: 0.15,
+                                      color: Color(0xFFE75480),
+                                      backgroundColor: Color(0xFFFFF0F5),
+                                      strokeWidth: 6,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(height: 12),
+                                Center(
+                                  child: Text(
+                                    '15% of target',
+                                    style: GoogleFonts.poppins(
+                                      color: Color.fromARGB(255, 131, 47, 69),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Container(
+                            padding: const EdgeInsets.all(20),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFFF8BBD0),
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const Text(
+                                  'Monthly Budget',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w600,
+                                    color: Color.fromARGB(255, 131, 47, 69),
+                                  ),
+                                ),
+                                const SizedBox(height: 16),
+                                const Text(
+                                  'Rp 725.000,00',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFFE75480),
+                                  ),
+                                ),
+                                const SizedBox(height: 10),
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: const LinearProgressIndicator(
+                                    value: 0.3,
+                                    color: Color(0xFFE75480),
+                                    backgroundColor: Color(0xFFFFF0F5),
+                                    minHeight: 8,
+                                  ),
+                                ),
+                                const SizedBox(height: 8),
+                                Text(
+                                  'Budget status: 30% spent',
+                                  style: GoogleFonts.poppins(
+                                    color: Color.fromARGB(255, 131, 47, 69),
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 24),
+                    const TransactionSection(),
+                  ],
+                ),
+              ),
+            ),
           ],
         ),
+      ),
+      bottomNavigationBar: BottomNavBar(
+        currentIndex: 0,
+        onTap: (index) {
+          if (index == 1) {
+            Navigator.pushNamed(context, '/history');
+          }
+        },
       ),
     );
   }
